@@ -43,7 +43,19 @@ app.get("/api", (req, res) => {
     message: "Backend Node.js funcionando 🚀",
     status: "OK",
     timestamp: new Date().toISOString(),
-    version: "1.0.0"
+    version: "1.0.0",
+    environment: process.env.NODE_ENV || 'development'
+  });
+});
+
+// API root with slash for additional compatibility
+app.get("/api/", (req, res) => {
+  res.json({ 
+    message: "Backend Node.js funcionando 🚀",
+    status: "OK", 
+    timestamp: new Date().toISOString(),
+    version: "1.0.0",
+    environment: process.env.NODE_ENV || 'development'
   });
 });
 
